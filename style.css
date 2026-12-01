@@ -1,0 +1,37 @@
+:root {
+    color-scheme: dark;
+    background: #100805;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+.game-shell {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: #100805;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.game-shell {
+    position: relative;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: manipulation;
+    cursor: crosshair;
+}
