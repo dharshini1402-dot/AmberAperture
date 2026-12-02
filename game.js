@@ -179,7 +179,7 @@ function beginLevel(index) {
     state.nextDropAt = state.sceneTime + 1;
     state.message = index === 0
         ? "Tune both apertures and align the mirror switches."
-        : "Resin is falling. Click drips before they hit the apertures!";
+        : "Tap resin drips before they hit an iris. Use CLEAR if one clogs.";
     state.messageTime = 5;
     state.flash = 0;
 }
