@@ -112,7 +112,7 @@ function isInside(pointX, pointY, box) {
         && pointY >= box.y && pointY <= box.y + box.h;
 }
 
-function levelTwoButtonBounds() {
+function modalButtonBounds() {
     const panelH = 230;
     const panelY = (height - panelH) / 2;
     const buttonW = Math.min(188, width - 84);
@@ -201,11 +201,27 @@ function handleKeyDown(event) {
         return;
     }
 
+    if (event.code === "KeyP") {
+        if (state.screen === "playing") {
+            state.screen = "paused";
+        } else if (state.screen === "paused") {
+            state.screen = "playing";
+        }
+        return;
+    }
+
     if (event.code === "KeyR") {
         if (state.screen === "won") {
             resetGame();
         } else {
             beginLevel(state.level);
+        }
+        return;
+    }
+
+    if (state.screen === "paused") {
+        if (event.code === "Space" || event.code === "Enter") {
+            state.screen = "playing";
         }
         return;
     }
@@ -258,8 +274,15 @@ function handleKeyDown(event) {
 function handlePointerDown(event) {
     const point = pointerPosition(event);
 
+    if (state.screen === "paused") {
+        if (isInside(point.x, point.y, modalButtonBounds())) {
+            state.screen = "playing";
+        }
+        return;
+    }
+
     if (state.screen === "levelComplete") {
-        if (isInside(point.x, point.y, levelTwoButtonBounds())) {
+        if (isInside(point.x, point.y, modalButtonBounds())) {
             beginLevel(state.level + 1);
         }
         return;
@@ -331,6 +354,8 @@ function runAction(action, data, point) {
         attemptCapture();
     } else if (action === "clearClog") {
         clearSelectedClog();
+    } else if (action === "pause") {
+        state.screen = "paused";
     }
 }
 
@@ -431,6 +456,10 @@ function updateDrips(delta, scene) {
 }
 
 function update(delta) {
+    if (state.screen === "paused") {
+        return;
+    }
+
     state.sceneTime += delta;
     state.flash = Math.max(0, state.flash - delta);
     state.messageTime = Math.max(0, state.messageTime - delta);
@@ -880,6 +909,7 @@ function drawHud(scene) {
     drawCheck(rightX + 16, topY + 64, irisReady, "Both irises set");
     drawCheck(rightX + 142, topY + 45, mirrorsReady, "Mirrors set");
     drawCheck(rightX + 142, topY + 64, resinClear, "Resin clear");
+    drawButton(width - 86, topY + 100, 68, "PAUSE", "pause");
 
     drawButton(scene.node1X - 35, scene.centerY + scene.nodeRadius + 54, 70, "SELECT 1", "selectAperture", 0, state.selectedAperture === 0);
     drawButton(scene.node2X - 35, scene.centerY + scene.nodeRadius + 54, 70, "SELECT 2", "selectAperture", 1, state.selectedAperture === 1);
@@ -939,7 +969,7 @@ function drawModal(title, subtitle, actionText, color, buttonLabel = null) {
     ctx.font = "17px Arial";
     ctx.fillText(subtitle, width / 2, y + 119);
     if (buttonLabel) {
-        const button = levelTwoButtonBounds();
+        const button = modalButtonBounds();
         ctx.fillStyle = "#98652f";
         roundedRect(button.x, button.y, button.w, button.h, 12);
         ctx.fill();
@@ -978,6 +1008,8 @@ function draw(scene, delta) {
 
     if (state.screen === "levelComplete") {
         drawModal("LEVEL 1 CLEAR", "The first silhouette is safely captured.", "", "#a9e8b8", "LEVEL 2");
+    } else if (state.screen === "paused") {
+        drawModal("PAUSED", "Tap RESUME or press P to continue.", "", "#ffe1a0", "RESUME");
     } else if (state.screen === "won") {
         drawModal("GAME COMPLETE", "Congratulations! You finished both levels.", "Press R or click to play again", "#a9e8b8");
     } else if (state.screen === "lost") {
