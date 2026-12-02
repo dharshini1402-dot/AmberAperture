@@ -979,7 +979,7 @@ function draw(scene, delta) {
     if (state.screen === "levelComplete") {
         drawModal("LEVEL 1 CLEAR", "The first silhouette is safely captured.", "", "#a9e8b8", "LEVEL 2");
     } else if (state.screen === "won") {
-        drawModal("APERTURE MASTER", "Both silhouettes are preserved in amber.", "Press R or click to play again", "#a9e8b8");
+        drawModal("GAME COMPLETE", "Congratulations! You finished both levels.", "Press R or click to play again", "#a9e8b8");
     } else if (state.screen === "lost") {
         drawModal("LIGHT FADED", "The cavern fell dark before capture.", `Press R or click to restart Level ${state.level + 1}`, "#f08065");
     }
