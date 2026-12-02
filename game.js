@@ -202,7 +202,11 @@ function handleKeyDown(event) {
     }
 
     if (event.code === "KeyR") {
-        resetGame();
+        if (state.screen === "won") {
+            resetGame();
+        } else {
+            beginLevel(state.level);
+        }
         return;
     }
 
@@ -212,9 +216,15 @@ function handleKeyDown(event) {
         }
         return;
     }
-    if (state.screen === "won" || state.screen === "lost") {
+    if (state.screen === "won") {
         if (event.code === "Space" || event.code === "Enter") {
             resetGame();
+        }
+        return;
+    }
+    if (state.screen === "lost") {
+        if (event.code === "Space" || event.code === "Enter") {
+            beginLevel(state.level);
         }
         return;
     }
@@ -254,8 +264,12 @@ function handlePointerDown(event) {
         }
         return;
     }
-    if (state.screen === "won" || state.screen === "lost") {
+    if (state.screen === "won") {
         resetGame();
+        return;
+    }
+    if (state.screen === "lost") {
+        beginLevel(state.level);
         return;
     }
 
@@ -967,7 +981,7 @@ function draw(scene, delta) {
     } else if (state.screen === "won") {
         drawModal("APERTURE MASTER", "Both silhouettes are preserved in amber.", "Press R or click to play again", "#a9e8b8");
     } else if (state.screen === "lost") {
-        drawModal("LIGHT FADED", "The cavern fell dark before capture.", "Press R or click to restart", "#f08065");
+        drawModal("LIGHT FADED", "The cavern fell dark before capture.", `Press R or click to restart Level ${state.level + 1}`, "#f08065");
     }
 }
 
