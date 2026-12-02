@@ -112,6 +112,19 @@ function isInside(pointX, pointY, box) {
         && pointY >= box.y && pointY <= box.y + box.h;
 }
 
+function levelTwoButtonBounds() {
+    const panelH = 230;
+    const panelY = (height - panelH) / 2;
+    const buttonW = Math.min(188, width - 84);
+    const buttonH = 48;
+    return {
+        x: (width - buttonW) / 2,
+        y: panelY + 158,
+        w: buttonW,
+        h: buttonH
+    };
+}
+
 function pointerPosition(event) {
     const rect = canvas.getBoundingClientRect();
     return {
@@ -236,7 +249,9 @@ function handlePointerDown(event) {
     const point = pointerPosition(event);
 
     if (state.screen === "levelComplete") {
-        beginLevel(state.level + 1);
+        if (isInside(point.x, point.y, levelTwoButtonBounds())) {
+            beginLevel(state.level + 1);
+        }
         return;
     }
     if (state.screen === "won" || state.screen === "lost") {
@@ -889,7 +904,7 @@ function drawBottomInstructions() {
     }
 }
 
-function drawModal(title, subtitle, actionText, color) {
+function drawModal(title, subtitle, actionText, color, buttonLabel = null) {
     ctx.fillStyle = "rgba(8,4,2,.8)";
     ctx.fillRect(0, 0, width, height);
     const panelW = Math.min(520, width - 36);
@@ -909,9 +924,22 @@ function drawModal(title, subtitle, actionText, color) {
     ctx.fillStyle = "#f5dba8";
     ctx.font = "17px Arial";
     ctx.fillText(subtitle, width / 2, y + 119);
-    ctx.fillStyle = "rgba(255,255,255,.75)";
-    ctx.font = "600 14px Arial";
-    ctx.fillText(actionText, width / 2, y + 171);
+    if (buttonLabel) {
+        const button = levelTwoButtonBounds();
+        ctx.fillStyle = "#98652f";
+        roundedRect(button.x, button.y, button.w, button.h, 12);
+        ctx.fill();
+        ctx.strokeStyle = "#ffe1a0";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#fff4d8";
+        ctx.font = "700 16px Arial";
+        ctx.fillText(buttonLabel, width / 2, button.y + 30);
+    } else {
+        ctx.fillStyle = "rgba(255,255,255,.75)";
+        ctx.font = "600 14px Arial";
+        ctx.fillText(actionText, width / 2, y + 171);
+    }
     ctx.textAlign = "left";
 }
 
@@ -935,7 +963,7 @@ function draw(scene, delta) {
     }
 
     if (state.screen === "levelComplete") {
-        drawModal("LEVEL 1 CLEAR", "The first silhouette is safely captured.", "Press SPACE or click to begin Level 2", "#a9e8b8");
+        drawModal("LEVEL 1 CLEAR", "The first silhouette is safely captured.", "", "#a9e8b8", "LEVEL 2");
     } else if (state.screen === "won") {
         drawModal("APERTURE MASTER", "Both silhouettes are preserved in amber.", "Press R or click to play again", "#a9e8b8");
     } else if (state.screen === "lost") {
