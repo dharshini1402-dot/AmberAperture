@@ -484,7 +484,11 @@ function update(delta) {
         return;
     }
 
+    const previousTimeLeft = state.timeLeft;
     state.timeLeft = Math.max(0, state.timeLeft - delta);
+    if (previousTimeLeft > 15 && state.timeLeft <= 15 && state.timeLeft > 0) {
+        setMessage("15 seconds left! Capture soon.");
+    }
     if (state.timeLeft <= 0) {
         state.screen = "lost";
         setMessage("The light faded before the silhouette could be captured.");
