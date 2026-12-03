@@ -295,9 +295,7 @@ function handlePointerDown(event) {
         return;
     }
 
-    if (state.screen === "start") {
-        drawModal("AMBER APERTURE", "Ready to capture both silhouettes?", "", "#a9e8b8", "START GAME");
-    } else if (state.screen === "levelComplete") {
+    if (state.screen === "levelComplete") {
         if (isInside(point.x, point.y, modalButtonBounds())) {
             beginLevel(state.level + 1);
         }
@@ -1022,7 +1020,9 @@ function draw(scene, delta) {
         ctx.fillRect(0, 0, width, height);
     }
 
-    if (state.screen === "levelComplete") {
+    if (state.screen === "start") {
+        drawModal("AMBER APERTURE", "Ready to capture both silhouettes?", "", "#a9e8b8", "START GAME");
+    } else if (state.screen === "levelComplete") {
         drawModal("LEVEL 1 CLEAR", "The first silhouette is safely captured.", "", "#a9e8b8", "LEVEL 2");
     } else if (state.screen === "paused") {
         drawModal("PAUSED", "Tap RESUME or press P to continue.", "", "#ffe1a0", "RESUME");
