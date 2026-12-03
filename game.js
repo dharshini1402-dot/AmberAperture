@@ -24,7 +24,7 @@ const LEVELS = [
 
 const state = {
     level: 0,
-    screen: "playing",
+    screen: "start",
     focus: 50,
     iris: [50, 50],
     mirrors: [0, 90],
@@ -201,6 +201,13 @@ function handleKeyDown(event) {
         return;
     }
 
+    if (state.screen === "start") {
+        if (event.code === "Space" || event.code === "Enter") {
+            resetGame();
+        }
+        return;
+    }
+
     if (event.code === "KeyP") {
         if (state.screen === "playing") {
             state.screen = "paused";
@@ -274,6 +281,13 @@ function handleKeyDown(event) {
 function handlePointerDown(event) {
     const point = pointerPosition(event);
 
+    if (state.screen === "start") {
+        if (isInside(point.x, point.y, modalButtonBounds())) {
+            resetGame();
+        }
+        return;
+    }
+
     if (state.screen === "paused") {
         if (isInside(point.x, point.y, modalButtonBounds())) {
             state.screen = "playing";
@@ -281,7 +295,9 @@ function handlePointerDown(event) {
         return;
     }
 
-    if (state.screen === "levelComplete") {
+    if (state.screen === "start") {
+        drawModal("AMBER APERTURE", "Ready to capture both silhouettes?", "", "#a9e8b8", "START GAME");
+    } else if (state.screen === "levelComplete") {
         if (isInside(point.x, point.y, modalButtonBounds())) {
             beginLevel(state.level + 1);
         }
