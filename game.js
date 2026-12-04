@@ -1041,7 +1041,7 @@ function draw(scene, delta) {
     } else if (state.screen === "won") {
         drawModal("GAME COMPLETE", `Level 2 captured with ${Math.ceil(state.timeLeft)}s remaining.`, "", "#a9e8b8", "PLAY AGAIN");
     } else if (state.screen === "lost") {
-        drawModal("LIGHT FADED", "The cavern fell dark before capture.", "", "#f08065", "RETRY LEVEL");
+        drawModal("LIGHT FADED", "Tap RETRY LEVEL or press R.", "", "#f08065", "RETRY LEVEL");
     }
 }
 
