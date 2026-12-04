@@ -1055,5 +1055,10 @@ state.clogs = [0, 0];
 canvas.addEventListener("pointerdown", handlePointerDown);
 window.addEventListener("keydown", handleKeyDown);
 window.addEventListener("resize", resizeCanvas);
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && state.screen === "playing") {
+        state.screen = "paused";
+    }
+});
 resizeCanvas();
 window.requestAnimationFrame(gameLoop);
