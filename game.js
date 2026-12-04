@@ -1029,7 +1029,7 @@ function draw(scene, delta) {
     }
 
     if (state.screen === "start") {
-        drawModal("AMBER APERTURE", "Ready to capture both silhouettes?", "", "#a9e8b8", "START GAME");
+        drawModal("AMBER APERTURE", "Tap START or press Enter.", "", "#a9e8b8", "START GAME");
     } else if (state.screen === "levelComplete") {
         drawModal("LEVEL 1 CLEAR", "The first silhouette is safely captured.", "", "#a9e8b8", "LEVEL 2");
     } else if (state.screen === "paused") {
