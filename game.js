@@ -1037,7 +1037,7 @@ function draw(scene, delta) {
     if (state.screen === "levelComplete") {
         drawModal("LEVEL 1 CLEAR", `Captured with ${Math.ceil(state.timeLeft)}s remaining.`, "", "#a9e8b8", "LEVEL 2");
     } else if (state.screen === "paused") {
-        drawModal("PAUSED", "Tap RESUME or press P to continue.", "", "#ffe1a0", "RESUME");
+        drawModal("PAUSED", "Tap RESUME, P, or Esc to continue.", "", "#ffe1a0", "RESUME");
     } else if (state.screen === "won") {
         drawModal("GAME COMPLETE", `Level 2 captured with ${Math.ceil(state.timeLeft)}s remaining.`, "", "#a9e8b8", "PLAY AGAIN");
     } else if (state.screen === "lost") {
