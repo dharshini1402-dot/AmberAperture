@@ -302,7 +302,9 @@ function handlePointerDown(event) {
         return;
     }
     if (state.screen === "won") {
-        resetGame();
+        if (isInside(point.x, point.y, modalButtonBounds())) {
+            resetGame();
+        }
         return;
     }
     if (state.screen === "lost") {
@@ -1033,7 +1035,7 @@ function draw(scene, delta) {
     } else if (state.screen === "paused") {
         drawModal("PAUSED", "Tap RESUME or press P to continue.", "", "#ffe1a0", "RESUME");
     } else if (state.screen === "won") {
-        drawModal("GAME COMPLETE", "Congratulations! You finished both levels.", "Press R or click to play again", "#a9e8b8");
+        drawModal("GAME COMPLETE", "Congratulations! You finished both levels.", "", "#a9e8b8", "PLAY AGAIN");
     } else if (state.screen === "lost") {
         drawModal("LIGHT FADED", "The cavern fell dark before capture.", "", "#f08065", "RETRY LEVEL");
     }
