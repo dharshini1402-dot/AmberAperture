@@ -887,7 +887,7 @@ function drawHud(scene) {
     ctx.fillText("AMBER APERTURE", leftX + 16, topY + 27);
     ctx.fillStyle = "rgba(255,255,255,.68)";
     ctx.font = "600 11px Arial";
-    ctx.fillText(`LEVEL ${state.level + 1}  /  ${currentLevel().name.toUpperCase()}`, leftX + 16, topY + 47);
+    ctx.fillText(`LEVEL ${state.level + 1}/${LEVELS.length}  ${currentLevel().name.toUpperCase()}`, leftX + 16, topY + 47);
 
     const timerRatio = clamp(state.timeLeft / currentLevel().time, 0, 1);
     ctx.fillStyle = state.timeLeft < 16 ? "#ff8065" : "#fff3d4";
