@@ -709,7 +709,7 @@ function drawIrisNode(x, y, index, radius) {
         ctx.fillStyle = "#ffd0a1";
         ctx.font = "700 11px Arial";
         ctx.textAlign = "center";
-        ctx.fillText("CLOGGED", 0, radius + 23);
+        ctx.fillText(`CLOGGED ${Math.ceil(state.clogs[index] - state.sceneTime)}s`, 0, radius + 23);
         ctx.textAlign = "left";
     }
     ctx.restore();
