@@ -208,7 +208,7 @@ function handleKeyDown(event) {
         return;
     }
 
-    if (event.code === "KeyP") {
+    if (event.code === "KeyP" || event.code === "Escape") {
         if (state.screen === "playing") {
             state.screen = "paused";
         } else if (state.screen === "paused") {
