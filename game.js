@@ -927,6 +927,7 @@ function drawHud(scene) {
     const irisReady = state.iris.every((value, index) => Math.abs(value - currentLevel().iris[index]) <= 2);
     const mirrorsReady = state.mirrors.every((value, index) => value === currentLevel().mirrors[index]);
     const resinClear = !state.clogs || state.clogs.every((endTime) => endTime <= state.sceneTime);
+    const captureReady = focusReady && irisReady && mirrorsReady && resinClear;
     drawCheck(rightX + 16, topY + 45, focusReady, "Focus aligned");
     drawCheck(rightX + 16, topY + 64, irisReady, "Both irises set");
     drawCheck(rightX + 142, topY + 45, mirrorsReady, "Mirrors set");
@@ -941,7 +942,7 @@ function drawHud(scene) {
     const captureW = 136;
     const captureX = width - captureW - 20;
     const captureY = height - 68;
-    drawButton(captureX, captureY, captureW, "CAPTURE  [SPACE]", "capture", null, true);
+    drawButton(captureX, captureY, captureW, captureReady ? "CAPTURE NOW!" : "CAPTURE  [SPACE]", "capture", null, captureReady);
     drawButton(captureX - 104, captureY, 94, "CLEAR  [C]", "clearClog");
 }
 
