@@ -932,7 +932,7 @@ function drawHud(scene) {
     drawCheck(rightX + 16, topY + 64, irisReady, "Both irises set");
     drawCheck(rightX + 142, topY + 45, mirrorsReady, "Mirrors set");
     drawCheck(rightX + 142, topY + 64, resinClear, "Resin clear");
-    drawButton(width - 104, topY + 100, 86, "PAUSE [P]", "pause");
+    drawButton(width - 126, topY + 100, 108, "PAUSE [P/ESC]", "pause");
 
     drawButton(scene.node1X - 35, scene.centerY + scene.nodeRadius + 54, 70, "SELECT 1", "selectAperture", 0, state.selectedAperture === 0);
     drawButton(scene.node2X - 35, scene.centerY + scene.nodeRadius + 54, 70, "SELECT 2", "selectAperture", 1, state.selectedAperture === 1);
