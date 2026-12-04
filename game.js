@@ -1013,6 +1013,11 @@ function drawModal(title, subtitle, actionText, color, buttonLabel = null) {
 function draw(scene, delta) {
     drawBackground();
     drawAmbient(delta);
+    if (state.screen === "start") {
+        drawModal("AMBER APERTURE", "Tap START or press Enter.", "", "#a9e8b8", "START GAME");
+        return;
+    }
+
     drawBeam(scene);
     drawCrystal(scene.sourceX, scene.centerY);
     drawMirror(scene.mirror1X, scene.centerY, 0);
@@ -1029,9 +1034,7 @@ function draw(scene, delta) {
         ctx.fillRect(0, 0, width, height);
     }
 
-    if (state.screen === "start") {
-        drawModal("AMBER APERTURE", "Tap START or press Enter.", "", "#a9e8b8", "START GAME");
-    } else if (state.screen === "levelComplete") {
+    if (state.screen === "levelComplete") {
         drawModal("LEVEL 1 CLEAR", `Captured with ${Math.ceil(state.timeLeft)}s remaining.`, "", "#a9e8b8", "LEVEL 2");
     } else if (state.screen === "paused") {
         drawModal("PAUSED", "Tap RESUME or press P to continue.", "", "#ffe1a0", "RESUME");
