@@ -1032,11 +1032,11 @@ function draw(scene, delta) {
     if (state.screen === "start") {
         drawModal("AMBER APERTURE", "Tap START or press Enter.", "", "#a9e8b8", "START GAME");
     } else if (state.screen === "levelComplete") {
-        drawModal("LEVEL 1 CLEAR", "The first silhouette is safely captured.", "", "#a9e8b8", "LEVEL 2");
+        drawModal("LEVEL 1 CLEAR", `Captured with ${Math.ceil(state.timeLeft)}s remaining.`, "", "#a9e8b8", "LEVEL 2");
     } else if (state.screen === "paused") {
         drawModal("PAUSED", "Tap RESUME or press P to continue.", "", "#ffe1a0", "RESUME");
     } else if (state.screen === "won") {
-        drawModal("GAME COMPLETE", "Congratulations! You finished both levels.", "", "#a9e8b8", "PLAY AGAIN");
+        drawModal("GAME COMPLETE", `Level 2 captured with ${Math.ceil(state.timeLeft)}s remaining.`, "", "#a9e8b8", "PLAY AGAIN");
     } else if (state.screen === "lost") {
         drawModal("LIGHT FADED", "The cavern fell dark before capture.", "", "#f08065", "RETRY LEVEL");
     }
